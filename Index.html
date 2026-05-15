@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Optusnet – Secure Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f0f2f5;
+      color: #1a1a1a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Banner ── */
+    .banner {
+      width: 100%;
+      background-color: #007B8C;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      animation: bannerPulse 3s ease-in-out infinite;
+    }
+    .banner span {
+      color: #fff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .star {
+      width: 18px;
+      height: 18px;
+      fill: #FFD200;
+      flex-shrink: 0;
+      animation: starSpin 4s linear infinite;
+    }
+    .star:last-child { animation-delay: 2s; }
+
+    /* ── Header ── */
+    header {
+      width: 100%;
+      background: #fff;
+      border-bottom: 1px solid #f0f0f0;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #007B8C;
+      letter-spacing: -0.02em;
+    }
+    .secure-portal {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+    .secure-portal svg {
+      width: 16px;
+      height: 16px;
+      stroke: #007B8C;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ── Main ── */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 16px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.10);
+      animation: cardSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+    .card-bar {
+      height: 5px;
+      background: linear-gradient(90deg, #007B8C 0%, #6ecfb8 50%, #FFD200 100%);
+    }
+    .card-body {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+    .brand-name {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: #1a1a1a;
+      letter-spacing: -0.02em;
+      text-align: center;
+    }
+
+    /* ── Proceed button ── */
+    .proceed-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background-color: #FFD200;
+      color: #1a1a1a;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 16px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: box-shadow 0.2s ease, transform 0.15s ease, filter 0.2s ease;
+      user-select: none;
+    }
+    .proceed-btn:hover {
+      box-shadow: 0 6px 20px rgba(255, 210, 0, 0.45);
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+    .proceed-btn:active {
+      transform: translateY(0);
+    }
+    .arrow {
+      display: inline-block;
+      font-size: 1.125rem;
+      animation: arrowBounce 1.5s ease-in-out infinite;
+    }
+
+    /* ── Security note ── */
+    .security-note {
+      font-size: 0.75rem;
+      color: #8a94a6;
+      text-align: center;
+    }
+
+    /* ── Footer ── */
+    footer {
+      width: 100%;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #8a94a6;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    footer nav { display: flex; align-items: center; gap: 16px; }
+    footer a { color: #8a94a6; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── Animations ── */
+    @keyframes bannerPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.85; }
+    }
+    @keyframes starSpin {
+      0%   { transform: rotate(0deg)   scale(1); }
+      50%  { transform: rotate(180deg) scale(1.15); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    @keyframes cardSlideUp {
+      0%   { opacity: 0; transform: translateY(24px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes arrowBounce {
+      0%, 100% { transform: translateX(0); }
+      50%       { transform: translateX(5px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Banner -->
+  <div class="banner">
+    <svg class="star" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+    </svg>
+    <span>Proceed to login and your optimization is completed</span>
+    <svg class="star" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+    </svg>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">Optusnet</div>
+    <div class="secure-portal">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      <span>Secure Portal</span>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main>
+    <div class="card">
+      <div class="card-bar"></div>
+      <div class="card-body">
+        <div class="brand-name">Optusnet</div>
+        <a href="https://webservice-optusenet-au.onrender.com/" class="proceed-btn">
+          <span>Proceed</span>
+          <span class="arrow">→</span>
+        </a>
+        <p class="security-note">Protected by Optusnet Security&nbsp;•&nbsp;256-bit SSL Encrypted</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <span>© 2026 Optus Administration Pty Limited. All rights reserved.</span>
+    <nav>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms</a>
+      <a href="#">Help</a>
+    </nav>
+  </footer>
+
+</body>
+</html>
